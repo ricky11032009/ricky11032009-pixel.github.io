@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil Data</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f3f3;
+      margin: 0;
+      padding: 0;
+    }
+    .profile-card {
+      max-width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+    }
+    .profile-card img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border: 4px solid #4CAF50;
+    }
+    .profile-card h1 {
+      margin: 10px 0 5px;
+      font-size: 24px;
+      color: #333;
+    }
+    .profile-card p.title {
+      color: #4CAF50;
+      font-weight: bold;
+      margin: 0 0 15px;
+    }
+    .profile-card p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    .profile-card a {
+      display: inline-block;
+      margin: 10px 5px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+    .profile-card a:hover {
+      background: #45a049;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="profile-card">
+    <img src="foto-profil.jpg" alt="Foto Profil">
+    <h1>Ricky Ahmad</h1>
+    <p class="title">Web Developer</p>
+    <p>Email: rahasia12<br>
+       Telepon: +62 812 3456 7890
+    </p>
+    <p>Saya seorang pengembang web yang senang mempelajari teknologi baru dan membuat desain web yang menarik dan fungsional.</p>
+    <a href="https://linkedin.com/in/username" target="_blank">LinkedIn</a>
+    <a href="mailto:ricky@example.com">Email</a>
+  </div>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Running Teks</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --accent:#06b6d4;
+      --text:#e6f0f2;
+      --speed: 20s; /* ubah durasi untuk mengatur kecepatan (lebih kecil = lebih cepat) */
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,var(--bg),#071022);
+      color:var(--text);
+      display:flex;
+      min-height:100vh;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    .marquee-wrapper{
+      width:100%;
+      max-width:980px;
+      background:rgba(255,255,255,0.04);
+      border-radius:12px;
+      padding:16px;
+      box-shadow:0 8px 30px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    .marquee {
+      overflow: hidden;
+      position: relative;
+      height:56px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    /* track: satu baris panjang yang akan bergeser */
+    .marquee__track{
+      display:inline-flex;
+      white-space:nowrap;
+      /* animasi: bergeser dari kanan ke kiri */
+      animation: scroll var(--speed) linear infinite;
+      align-items:center;
+      gap:48px;
+    }
+
+    .marquee__item{
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      padding:10px 16px;
+      background:linear-gradient(90deg, rgba(6,182,212,0.12), rgba(56,189,248,0.06));
+      border-radius:999px;
+      font-weight:600;
+      color:var(--text);
+      font-size:1rem;
+    }
+
+    .marquee__item img{
+      width:36px;
+      height:36px;
+      border-radius:50%;
+      object-fit:cover;
+      border:2px solid rgba(255,255,255,0.06);
+    }
+
+    /* saat hover atau fokus: jeda animasi */
+    .marquee:hover .marquee__track,
+    .marquee:focus-within .marquee__track{
+      animation-play-state: paused;
+    }
+
+    /* tombol kontrol */
+    .controls{
+      margin-top:12px;
+      display:flex;
+      gap:8px;
+      justify-content:flex-end;
+      align-items:center;
+    }
+
+    .btn{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.08);
+      color:var(--text);
+      padding:8px 12px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      backdrop-filter: blur(4px);
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn--accent{
+      border-color:var(--accent);
+      box-shadow:0 6px 18px rgba(6,182,212,0.08);
+    }
+
+    @keyframes scroll{
+      0%{ transform: translateX(0); }
+      100%{ transform: translateX(-50%); }
+    }
+
+    /* adaptasi: buat track dua kali lebih panjang agar looping mulus */
+    .marquee__track[data-duplicated="true"]{
+      /* nothing extra: we duplicate items with JS to fill space */
+    }
+
+    /* responsive */
+    @media (max-width:600px){
+      .marquee{height:72px}
+      .marquee__item{font-size:0.95rem;padding:12px 14px}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="marquee-wrapper" aria-label="Running teks pengumuman">
+    <div class="marquee" tabindex="0">
+      <!-- track berisi items; JS akan menduplikasi isi untuk membuat loop mulus -->
+      <div class="marquee__track" id="marqueeTrack" role="list" aria-live="off">
+        <!-- ganti konten di bawah sesuai kebutuhan -->
+        <div class="marquee__item" role="listitem">
+          <img src="https://source.unsplash.com/80x80/?rocket" alt="ikon">
+          Pengumuman: Pendaftaran bootcamp dibuka hingga 30 September 2025
+        </div>
+
+        <div class="marquee__item" role="listitem">
+          <img src="https://source.unsplash.com/80x80/?code" alt="ikon">
+          Tips: Pelajari JavaScript dasar untuk membuat interaksi menarik
+        </div>
+
+        <div class="marquee__item" role="listitem">
+          <img src="https://source.unsplash.com/80x80/?design" alt="ikon">
+          Event: Workshop UI/UX — Sabtu, 12 Oktober 2025
+        </div>
+
+        <div class="marquee__item" role="listitem">
+          <img src="https://source.unsplash.com/80x80/?coffee" alt="ikon">
+          Info: Hubungi kami di support@example.com untuk kolaborasi
+        </div>
+      </div>
+    </div>
+
+    <div class="controls" aria-hidden="false">
+      <button class="btn btn--accent" id="pauseBtn" type="button" title="Pause">Pause</button>
+      <button class="btn" id="resumeBtn" type="button" title="Resume">Resume</button>
+      <label style="margin-left:8px;font-weight:600;opacity:0.9">Kecepatan</label>
+      <input id="speedRange" type="range" min="5" max="60" value="20" step="1"
+             style="margin-left:8px" aria-label="Atur kecepatan running teks">
+    </div>
+  </div>
+
+  <script>
+    // Setup: duplikasi track item supaya looping terlihat mulus
+    const track = document.getElementById('marqueeTrack');
+
+    // Duplikasi isi sampai panjangnya >= 2x lebar container (agar animasi 0->-50% halus)
+    function ensureDuplicate(){
+      const wrapper = track.parentElement;
+      // hitung lebar konten dan container
+      const contWidth = wrapper.clientWidth;
+      // sementara until track scrolls well, tambahkan duplikasi sekali
+      // kita akan clone sekali sehingga animasi translateX(-50%) bekerja
+      if(!track.dataset.duplicated){
+        const clone = track.innerHTML;
+        track.innerHTML += clone; // duplikat
+        track.dataset.duplicated = "true";
+      }
+      updateAnimationDuration();
+    }
+
+    // update durasi animasi berdasarkan input range (value = detik)
+    const speedRange = document.getElementById('speedRange');
+    function updateAnimationDuration(){
+      const secs = Number(speedRange.value) || 20;
+      // set CSS variable, lebih kecil = lebih cepat
+      document.documentElement.style.setProperty('--speed', secs + 's');
+    }
+
+    // tombol kontrol
+    const pauseBtn = document.getElementById('pauseBtn');
+    const resumeBtn = document.getElementById('resumeBtn');
+
+    pauseBtn.addEventListener('click', ()=> {
+      track.style.animationPlayState = 'paused';
+      // aksesibilitas: beri tahu pengguna
+      pauseBtn.setAttribute('aria-pressed','true');
+    });
+
+    resumeBtn.addEventListener('click', ()=> {
+      track.style.animationPlayState = 'running';
+      pauseBtn.setAttribute('aria-pressed','false');
+    });
+
+    // perubahan kecepatan via slider
+    speedRange.addEventListener('input', ()=> {
+      updateAnimationDuration();
+    });
+
+    // inisialisasi
+    ensureDuplicate();
+    updateAnimationDuration();
+
+    // jika layar di-resize, pastikan duplikasi masih memadai (opsional)
+    window.addEventListener('resize', ()=>{
+      // simple approach: do nothing heavy; keep duplicates as-is
+      // (lebih kompleks: hitung & tambahkan lebih banyak klon jika perlu)
+    });
+
+    // keyboard: space untuk pause/resume saat fokus marquee
+    const marqueeWrapper = document.querySelector('.marquee');
+    marqueeWrapper.addEventListener('keydown', (e)=>{
+      if(e.code === 'Space'){
+        e.preventDefault();
+        const state = getComputedStyle(track).animationPlayState;
+        track.style.animationPlayState = (state === 'running') ? 'paused' : 'running';
+      }
+    });
+  </script>
+</body>
+</html>
